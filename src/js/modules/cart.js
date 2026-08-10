@@ -227,7 +227,7 @@ export function initCart() {
         btnSticky.textContent = `Adicionar ao Carrinho - ${formatarPreco(preco)}`;
         btnSticky.disabled = false;
       }
-    }, 1500);
+    }, 600);
 
     abrirCarrinho();
   };
@@ -268,7 +268,7 @@ export function initCart() {
       freteResultado.className = "frete-resultado sucesso";
       btnCalcularFrete.textContent = textoOriginal;
       btnCalcularFrete.disabled = false;
-      mostrarToast("Frete calculado com sucesso!");
+      mostrarToast("Prazo de entrega calculado!");
     }, 600);
   });
 

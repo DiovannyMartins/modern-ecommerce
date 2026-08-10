@@ -44,6 +44,9 @@ export function initGallery() {
     const tag = activeEl ? activeEl.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
+    const checkoutOverlay = document.getElementById("checkoutOverlay");
+    if (checkoutOverlay && checkoutOverlay.classList.contains("active")) return;
+
     if (e.key === "ArrowLeft") {
       const novoIndice =
         indiceAtual > 0 ? indiceAtual - 1 : miniaturas.length - 1;
@@ -117,6 +120,8 @@ function trocarImagem(index) {
 
   mainImageContainer.classList.add("skeleton");
   indiceAtual = index;
+  isZoomed = false;
+  mainImage.style.transform = "scale(1)";
 
   mainImage.onload = () => {
     mainImageContainer.classList.remove("skeleton");
